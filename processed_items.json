@@ -1,0 +1,31 @@
+import os
+import json
+
+# 1. Define a constant variable for the path to the JSON file
+# Ensure project_root is defined from previous steps
+if 'project_root' not in locals():
+    project_root = 'vinted_bot'
+
+processed_items_file = os.path.join(project_root, 'processed_items.json')
+print(f"Processed items file path: {processed_items_file}")
+
+# 2. Create a function to load processed item IDs
+def load_processed_item_ids():
+    if os.path.exists(processed_items_file) and os.path.getsize(processed_items_file) > 0:
+        try:
+            with open(processed_items_file, 'r') as f:
+                # Load as a list and convert to set for efficient lookup
+                return set(json.load(f))
+        except json.JSONDecodeError:
+            print(f"Warning: {processed_items_file} is corrupted or empty. Starting with an empty set.")
+            return set()
+    return set()
+
+# 3. Create a function to save processed item IDs
+def save_processed_item_ids(item_ids):
+    # Convert set to list for JSON serialization
+    with open(processed_items_file, 'w') as f:
+        json.dump(list(item_ids), f, indent=4)
+    print(f"Saved {len(item_ids)} processed item IDs to {processed_items_file}")
+
+print("Functions to manage processed item IDs (load/save) have been defined.")

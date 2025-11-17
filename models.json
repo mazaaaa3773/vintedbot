@@ -1,0 +1,25 @@
+import os
+import json
+
+project_root = 'vinted_bot'
+models_file_path = os.path.join(project_root, 'models.json')
+
+# Dictionary mapping categories to model keywords
+common_model_keywords_dict = {
+    "robe": [
+        "longue", "courte", "fleurie", "pull", "soirée", "été", "hiver",
+        "portefeuille", "patineuse", "chemise", "fourreau", "trapèze",
+        "midi", "maxi", "mini", "cocktail", "bal"
+    ],
+    "pantalon": [
+        "jean", "slim", "cargo", "chino", "fluide", "taille haute",
+        "jogging", "cigarette", "palazzo", "coupe droite", "bootcut",
+        "similicuir", "velours", "lin"
+    ]
+}
+
+# Write the dictionary to models.json
+with open(models_file_path, 'w') as f:
+    json.dump(common_model_keywords_dict, f, indent=4)
+
+print(f"Created {models_file_path} with a dictionary of common model keywords.")
